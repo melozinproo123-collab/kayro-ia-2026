@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KAYRO IA</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #101426;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.container {
+  width: 90%;
+  max-width: 500px;
+  background: #1b2440;
+  padding: 20px;
+  border-radius: 18px;
+  text-align: center;
+}
+
+h1 {
+  color: #56c8ff;
+}
+
+#chat {
+  height: 350px;
+  overflow-y: auto;
+  background: #101426;
+  padding: 12px;
+  border-radius: 12px;
+  text-align: left;
+  margin-bottom: 15px;
+}
+
+.message {
+  padding: 10px;
+  margin: 8px 0;
+  border-radius: 10px;
+  background: #293657;
+  overflow-wrap: anywhere;
+}
+
+input {
+  width: 68%;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+}
+
+button {
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: #168bd0;
+  color: white;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>🤖 KAYRO IA</h1>
+<p>A tua inteligência artificial!</p>
+
+<div id="chat">
+  <div class="message">
+    KAYRO IA: Olá! Bem-vindo! Como posso ajudar?
+  </div>
+</div>
+
+<input id="pergunta" placeholder="Escreve uma mensagem...">
+<button onclick="enviar()">Enviar</button>
+
+</div>
+
+<script>
+function enviar() {
+  const campo = document.getElementById("pergunta");
+  const chat = document.getElementById("chat");
+  const texto = campo.value.trim();
+
+  if (!texto) return;
+
+  const mensagem = document.createElement("div");
+  mensagem.className = "message";
+  mensagem.textContent = "Tu: " + texto;
+  chat.appendChild(mensagem);
+
+  const resposta = document.createElement("div");
+  resposta.className = "message";
+  resposta.textContent =
+    "KAYRO IA: Olá! A minha ligação à inteligência artificial ainda está a ser configurada.";
+
+  chat.appendChild(resposta);
+
+  campo.value = "";
+  chat.scrollTop = chat.scrollHeight;
+}
+</script>
+
+</body>
+</html>
